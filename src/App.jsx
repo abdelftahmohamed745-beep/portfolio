@@ -76,12 +76,15 @@ function Header({ theme, toggle }) {
         </nav>
 
         <div className="flex items-center gap-3">
-          <ThemeToggle theme={theme} toggle={toggle} />
+          <div className="flex items-center gap-2">
+            <span className="text-[11px] text-muted">{theme === 'dark' ? 'الوضع النهاري' : 'الوضع الليلي'}</span>
+            <ThemeToggle theme={theme} toggle={toggle} />
+          </div>
           <a
             href="#contact"
-            className="rounded-full bg-ink px-4 py-2 text-[12.5px] font-medium text-paper transition-transform hover:-translate-y-0.5"
+            className="hidden rounded-full bg-ink px-4 py-2 text-[12.5px] font-medium text-paper transition-transform hover:-translate-y-0.5 sm:block"
           >
-            كلّمنا
+            تواصل معانا
           </a>
         </div>
       </div>
