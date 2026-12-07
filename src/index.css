@@ -1,0 +1,133 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --paper: #f3f0e7;
+  --ink: #0c0c0c;
+  --muted: #6d685c;
+  --lime: #c7f24b;
+  --card: #fbfaf5;
+  --line: rgba(12, 12, 12, 0.13);
+}
+
+html.dark {
+  --paper: #000000;
+  --ink: #f3f0e7;
+  --muted: #97928a;
+  --lime: #c7f24b;
+  --card: #0a0a0a;
+  --line: rgba(243, 240, 231, 0.14);
+}
+
+* { -webkit-tap-highlight-color: transparent; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: 'IBM Plex Sans Arabic', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+::selection { background: var(--lime); color: #0c0c0c; }
+
+.grain {
+  position: fixed;
+  inset: 0;
+  z-index: 55;
+  pointer-events: none;
+  opacity: 0.028;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+html.dark .grain { opacity: 0.05; }
+
+/* ---------- browser frame ---------- */
+.browser {
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  overflow: hidden;
+  background: var(--card);
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.4s;
+}
+.browser:hover { transform: translateY(-4px); }
+.browser-bar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 9px 13px;
+  border-bottom: 1px solid var(--line);
+}
+.dot { width: 7px; height: 7px; border-radius: 99px; background: var(--line); }
+.browser img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  object-position: top center;
+  transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.browser:hover img { transform: scale(1.025); }
+
+/* ---------- theme toggle ---------- */
+.toggle {
+  width: 62px;
+  height: 32px;
+  border-radius: 99px;
+  border: 1px solid var(--line);
+  background: transparent;
+  padding: 0;
+  cursor: pointer;
+  flex: none;
+  display: block;
+}
+.toggle svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.sky { fill: #ded8c5; transition: fill 0.5s ease; }
+html.dark .sky { fill: #050505; }
+.ring { stroke: var(--line); }
+.sun { fill: #a8d92e; transform-origin: 18px 16px; transition: transform 0.55s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.4s ease; }
+.sun-rays { stroke: #8fbb17; stroke-width: 1.4; stroke-linecap: round; transform-origin: 18px 16px; animation: spin 14s linear infinite; transition: transform 0.55s ease, opacity 0.4s ease; }
+html.dark .sun { transform: translateY(20px) scale(0.6); opacity: 0; }
+html.dark .sun-rays { transform: translateY(20px) scale(0.6); opacity: 0; }
+.moon { fill: #f3f0e7; opacity: 0; transform: translateY(-16px); transition: transform 0.55s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.45s ease; }
+html.dark .moon { opacity: 1; transform: translateY(0); }
+.stars { opacity: 0; transition: opacity 0.4s ease 0.1s; }
+html.dark .stars { opacity: 1; }
+.stars circle { fill: #f3f0e7; animation: twinkle 2.8s ease-in-out infinite; }
+.stars circle:nth-child(2) { animation-delay: 0.7s; }
+.stars circle:nth-child(3) { animation-delay: 1.4s; }
+.stars circle:nth-child(4) { animation-delay: 2s; }
+.cloud { fill: #fdfcf7; transition: transform 0.6s ease, opacity 0.4s ease; }
+html.dark .cloud { opacity: 0; transform: translateY(7px); }
+.cloud-a { animation: drift 7s ease-in-out infinite; }
+.cloud-b { animation: drift 9s ease-in-out infinite reverse; }
+
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes twinkle { 0%, 100% { opacity: 0.35; } 50% { opacity: 1; } }
+@keyframes drift { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(3px); } }
+
+/* ---------- marquee ---------- */
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee 38s linear infinite;
+}
+.marquee-track:hover { animation-play-state: paused; }
+@keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+/* ---------- misc ---------- */
+.link-underline {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-size: 0% 1px;
+  background-repeat: no-repeat;
+  background-position: right bottom;
+  transition: background-size 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.link-underline:hover { background-size: 100% 1px; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .marquee-track, .sun-rays, .stars circle, .cloud-a, .cloud-b { animation: none !important; }
+}
