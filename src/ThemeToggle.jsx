@@ -7,6 +7,7 @@ export default function ThemeToggle({ theme, toggle }) {
       className="toggle"
       aria-label={dark ? 'شغّل الوضع النهاري' : 'شغّل الوضع الليلي'}
       aria-pressed={dark}
+      title={dark ? 'شغّل الوضع النهاري' : 'شغّل الوضع الليلي'}
     >
       <svg viewBox="0 0 64 32" aria-hidden="true">
         <defs>
